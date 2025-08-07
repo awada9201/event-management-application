@@ -1,0 +1,125 @@
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
+  <a href="/organizer" class="text-blue-600 hover:underline mb-4 inline-block">← Back to Dashboard</a>
+  
+  <h1 class="text-2xl font-bold mb-6">Create New Event</h1>
+  
+  <form id="eventForm" class="space-y-4">
+    <div>
+      <label for="title" class="block text-sm font-medium text-gray-700">Event Title*</label>
+      <input type="text" id="title" name="title" required 
+             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+    </div>
+    
+    <div>
+      <label for="shortDescription" class="block text-sm font-medium text-gray-700">Short Description*</label>
+      <input type="text" id="shortDescription" name="shortDescription" required 
+             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      <p class="mt-1 text-sm text-gray-500">A brief summary of your event (max 150 characters)</p>
+    </div>
+    
+    <div>
+      <label for="description" class="block text-sm font-medium text-gray-700">Full Description*</label>
+      <textarea id="description" name="description" rows="4" required 
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+    </div>
+    
+    <div>
+      <label for="eventType" class="block text-sm font-medium text-gray-700">Event Type*</label>
+      <select id="eventType" name="eventType" required 
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        <option value="">Select an event type</option>
+        <option value="Conference">Conference</option>
+        <option value="Workshop">Workshop</option>
+        <option value="Seminar">Seminar</option>
+        <option value="Social Gathering">Social Gathering</option>
+        <option value="Concert">Concert</option>
+        <option value="Exhibition">Exhibition</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    
+    <div>
+      <label for="location" class="block text-sm font-medium text-gray-700">Location*</label>
+      <input type="text" id="location" name="location" required 
+             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      <p class="mt-1 text-sm text-gray-500">Example: "Virtual Event" or "123 Main St, City, State"</p>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label for="date" class="block text-sm font-medium text-gray-700">Date*</label>
+        <input type="date" id="date" name="date" required 
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div>
+        <label for="time" class="block text-sm font-medium text-gray-700">Time*</label>
+        <input type="time" id="time" name="time" required 
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      </div>
+    </div>
+
+    <!-- Ticket Management Section -->
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-medium text-gray-700">Ticket Types</h2>
+        <button type="button" id="addTicketBtn" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+          + Add Ticket Type
+        </button>
+      </div>
+      
+      <div id="ticketsContainer" class="space-y-4">
+        <!-- Ticket templates will be added here dynamically -->
+      </div>
+    </div>
+    
+    <div class="flex items-center">
+      <input type="checkbox" id="publish" name="publish" 
+             class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+      <label for="publish" class="ml-2 block text-sm text-gray-700">
+        Publish this event immediately
+      </label>
+    </div>
+    
+    <div class="flex justify-end space-x-3">
+      <button type="button" onclick="window.location.href='/organizer'" class="bg-gray-200 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-300">
+        Cancel
+      </button>
+      <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">
+        Create Event
+      </button>
+    </div>
+    
+    <div id="eventMessage" class="hidden text-sm mt-4 p-3 rounded"></div>
+  </form>
+</div>
+
+<!-- Hidden template for new tickets -->
+<template id="ticketTemplate">
+  <div class="ticket-item p-4 border border-gray-200 rounded-lg bg-gray-50">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-sm font-medium text-gray-700">Ticket <span class="ticket-number">1</span></h3>
+      <button type="button" class="remove-ticket text-red-600 hover:text-red-800 text-sm">
+        Remove
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Name*</label>
+        <input type="text" name="ticketName" required 
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Price ($)*</label>
+        <input type="number" name="ticketPrice" min="0" step="0.01" required 
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Limit*</label>
+        <input type="number" name="ticketLimit" min="1" required
+               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="/js/add_event.js" defer></script>

@@ -1,0 +1,44 @@
+<!-- organiser-home.ejs -->
+<div class="bg-white p-6 rounded-lg shadow-md max-w-6xl mx-auto">
+  <div class="flex justify-between items-start mb-6">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800">Organiser Home Page</h1>
+    </div>
+    <div class="flex space-x-4">
+      <a href="/organizer/settings" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200 inline-flex items-center">
+        Site Settings
+      </a>
+      <a href="/organizer/event/add" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors duration-200 inline-flex items-center">
+        Create New Event
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Published Events Section -->
+  <div class="mb-12">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">Published Events</h3>
+    <div id="publishedEventsList" class="space-y-4">
+      <div class="text-center py-8">
+        <p class="text-gray-500 text-lg">Loading published events...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Draft Events Section -->
+  <div class="mb-12">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">Draft Events</h3>
+    <div id="draftEventsList" class="space-y-4">
+      <div class="text-center py-8">
+        <p class="text-gray-500 text-lg">Loading draft events...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Include Axios from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!-- Include your custom JS file -->
+<script src="/js/organiser-events.js" defer></script>

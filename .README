@@ -1,0 +1,6 @@
+To run the code:
+- In the frontend, run "npm start" and open the localhost link
+- In the backend terminal, run "npm run devStart"
+- Both backend and frontend must be run to use the system
+- System has login feature so use "bshow111" as username and "bshow123" as password for organisor. As for attendee, you can just register via the signup page in the system.
+- Using the system should be intuitive and easy to understand. I made the UI good and interactive :)
